@@ -1,0 +1,37 @@
+﻿ficheiro;cenario;algoritmo;docentes;repeticoes;operacoes_por_repeticao;mediana_ns;q1_ns;q3_ns;iqr_ns;comparacoes
+docentes_100_desordenados.csv;original;Insertion Sort;100;10;1;121000.00;120725.00;121200.00;475.00;2453
+docentes_100_desordenados.csv;original;Bubble Sort;100;10;1;283350.00;281775.00;286725.00;4950.00;4944
+docentes_100_desordenados.csv;original;Selection Sort;100;10;1;240200.00;234650.00;241400.00;6750.00;4950
+docentes_100_desordenados.csv;original;HeapSort;100;10;1;26450.00;25700.00;26575.00;875.00;1030
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;10;1;6650.00;6525.00;6700.00;175.00;99
+docentes_100_desordenados.csv;ordenado;Bubble Sort;100;10;1;1700.00;1700.00;1800.00;100.00;99
+docentes_100_desordenados.csv;ordenado;Selection Sort;100;10;1;55150.00;54775.00;55625.00;850.00;4950
+docentes_100_desordenados.csv;ordenado;HeapSort;100;10;1;25600.00;25425.00;25850.00;425.00;1081
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;10;1;71750.00;66750.00;105925.00;39175.00;4950
+docentes_100_desordenados.csv;inverso;Bubble Sort;100;10;1;93450.00;92800.00;94450.00;1650.00;4950
+docentes_100_desordenados.csv;inverso;Selection Sort;100;10;1;65850.00;65400.00;66200.00;800.00;4950
+docentes_100_desordenados.csv;inverso;HeapSort;100;10;1;23800.00;23725.00;24300.00;575.00;944
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;10;1;2510350.00;2283600.00;2559275.00;275675.00;260094
+docentes_1000_desordenados.csv;original;Bubble Sort;1000;10;1;8065950.00;7953700.00;8090725.00;137025.00;498834
+docentes_1000_desordenados.csv;original;Selection Sort;1000;10;1;4596100.00;4575325.00;4677125.00;101800.00;499500
+docentes_1000_desordenados.csv;original;HeapSort;1000;10;1;470950.00;363400.00;491125.00;127725.00;16804
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;10;1;16900.00;16900.00;17300.00;400.00;999
+docentes_1000_desordenados.csv;ordenado;Bubble Sort;1000;10;1;15100.00;15100.00;15100.00;0.00;999
+docentes_1000_desordenados.csv;ordenado;Selection Sort;1000;10;1;4280200.00;4261150.00;4297025.00;35875.00;499500
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;10;1;245050.00;242700.00;250400.00;7700.00;17583
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;10;1;5241800.00;4926475.00;5305475.00;379000.00;499500
+docentes_1000_desordenados.csv;inverso;Bubble Sort;1000;10;1;6589700.00;6582100.00;6609350.00;27250.00;499500
+docentes_1000_desordenados.csv;inverso;Selection Sort;1000;10;1;4938800.00;3940075.00;5147125.00;1207050.00;499500
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;10;1;266200.00;263350.00;269325.00;5975.00;15965
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;10;1;339063300.00;337159525.00;345423275.00;8263750.00;25352606
+docentes_10000_desordenados.csv;original;Bubble Sort;10000;10;1;1033454200.00;1018194975.00;1067007975.00;48813000.00;49993515
+docentes_10000_desordenados.csv;original;Selection Sort;10000;10;1;640867200.00;639089975.00;643013525.00;3923550.00;49995000
+docentes_10000_desordenados.csv;original;HeapSort;10000;10;1;5000400.00;4966525.00;5072800.00;106275.00;235311
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;10;1;240250.00;212750.00;256400.00;43650.00;9999
+docentes_10000_desordenados.csv;ordenado;Bubble Sort;10000;10;1;181950.00;175675.00;182150.00;6475.00;9999
+docentes_10000_desordenados.csv;ordenado;Selection Sort;10000;10;1;647065550.00;645164650.00;655784350.00;10619700.00;49995000
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;10;1;2319550.00;2302525.00;2336100.00;33575.00;244460
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;10;1;409483250.00;408196000.00;411762550.00;3566550.00;49995000
+docentes_10000_desordenados.csv;inverso;Bubble Sort;10000;10;1;452550000.00;451834425.00;468559300.00;16724875.00;49995000
+docentes_10000_desordenados.csv;inverso;Selection Sort;10000;10;1;383715350.00;380734700.00;386219775.00;5485075.00;49995000
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;10;1;2441600.00;2430125.00;2453225.00;23100.00;226682

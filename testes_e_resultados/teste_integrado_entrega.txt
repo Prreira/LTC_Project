@@ -1,0 +1,108 @@
+﻿Teste integrado da entrega
+
+Ambiente
+Base e login SQL temporários, servidor PHP local e runtime da entrega.
+O ensaio Java carregou as classes de autenticação e presença diretamente
+de PresencasDocentes.jar, usando um programa de teste para as chamar.
+O arranque da janela Swing e de iniciar.bat foi verificado no ensaio
+separado do pacote, numa pasta temporária e sem Java no PATH.
+
+Resultados verificados
+
+1. Instalação de raiz e carga inicial de 12 docentes, 6 disciplinas,
+   4 turmas, 4 salas, 12 atribuições, 24 horários e 388 aulas.
+2. Criação do administrador, início de sessão no PHP e envio de uma
+   ligação no correio simulado.
+3. Antes da ativação, o Java recusou a autenticação do docente.
+   A ativação em PHP funcionou e o portal recusou reutilizar a ligação.
+4. O Java autenticou o docente, listou a aula de teste elegível e
+   registou a presença. Uma segunda tentativa encontrou a presença
+   existente. A base continha um único registo para a aula.
+5. A palavra-passe anterior funcionou enquanto a reposição ficou
+   pendente. Depois da confirmação em PHP, apenas a nova funcionou.
+6. Os filtros do portal encontraram a presença com origem JAVA.
+   Depois de simular o fim da aula de teste, o portal marcou-a como
+   realizada. Anular e repor a presença produziu duas entradas de
+   histórico e alterou o indicador de 100,00% para 0,00% e 100,00%.
+7. A exportação Python produziu um CSV com uma presença, origem JAVA
+   e o instante UTC com o sufixo Z.
+
+A base, o login SQL, o servidor PHP e os ficheiros temporários usados
+no ensaio foram removidos no fim.
+
+Verificação final da distribuição
+
+- Os sete CSV foram importados numa instalação temporária. As
+  pré-visualizações de docentes e horários mostraram todos os campos.
+  As ocorrências foram comparadas com os dois CSV esperados do professor.
+- Os ficheiros estruturais inválidos foram recusados. Também foi aceite
+  um campo com ponto e vírgula e aspas escapadas. Um ensaio com uma
+  restrição temporária na segunda inserção confirmou a reversão da primeira.
+- O portal recusou o acesso anónimo à consulta e recusou códigos de
+  ativação expirados ou já utilizados. A mensagem simulada mostrou o
+  destinatário esperado.
+- O ensaio automatizou a janela Swing a partir do JAR entregue. Preencheu
+  os campos de login, selecionou a aula e confirmou o diálogo. A repetição
+  devolveu a indicação de presença existente. A base tinha uma única linha.
+  A janela regressou ao login com os campos limpos nas duas tentativas.
+- A função de elegibilidade aceitou o instante exato de abertura e
+  recusou o instante exato de fim. Os instantes imediatamente anteriores
+  a ambos os limites também foram verificados.
+- O CSV de presença e a captura do posto foram guardados. Os recursos
+  temporários de SQL Server e PHP usados no ensaio foram removidos.
+
+Verificação complementar da versão simplificada
+------------------------------------------------
+Os ensaios seguintes decorreram em instalações temporárias independentes.
+Não carregar os resultados ou as aulas de demonstração na instalação inicial.
+A captura posto_java_validado.png e demonstracao_presenca_exportada.csv
+documentam a execução anterior do posto. A repetição usa outro instante.
+
+T01 a T04, T17 e T18
+Antes da carga, a pré-visualização e a tentativa de importar sem confirmação
+deixaram a tabela vazia. A carga inseriu 450 linhas e a repetição zero.
+Os CSV mistos reproduziram as 135 e 6 classificações de referência. Um erro
+estrutural interrompeu a leitura. A falha SQL na segunda inserção reverteu
+também a primeira. Antes de preparar aulas adicionais, foram exportados
+12 docentes por nome, 24 horários por dia e 388 aulas por data. Os CSV
+são resultados de leitura. As aulas incluem os dados do horário.
+
+T05, T06, T11 a T14
+Sem sessão, a gestão de docentes não revelou a listagem. A caixa simulada
+apresentou a ligação para docente01@ispgaya.pt. Foram recusados o acesso
+pendente de ativação, a ligação expirada, a reutilização e o login inativo.
+A reposição manteve a senha anterior até à confirmação. Depois, o Java
+aceitou a nova e recusou a anterior. A janela mostrou A_E2E após o login.
+O método de registo recusou OUTRA (outro docente), REAL (realizada) e
+CANC (cancelada). Nenhuma recebeu presença. Duas chamadas para A_E2E
+produziram uma única presença de origem JAVA, também observada no CSV.
+
+T07 a T09, T15 e T16
+Aula das 10h às 11h em Lisboa. Às 09:44:59 o registo foi recusado.
+Às 09:45:00 e às 10:59:59 foi aceite pela regra temporal. Às 11:00:00
+foi recusado. Nos horários, cada sobreposição foi rejeitada pelo recurso
+em conflito (docente, turma ou sala). Intervalos contíguos foram aceites.
+O portal recusou repetir o par horário e data. Uma anulação sem motivo
+não criou histórico. Para verificar o denominador, preparou-se A_E2E
+como realizada na base de ensaio, juntamente com REAL. CANC ficou excluída.
+Com uma presença em duas aulas, o portal mostrou 50,00%. A anulação
+justificada baixou o indicador para 0,00% e a reposição restaurou 50,00%.
+O histórico passou a ter duas entradas. Os restantes docentes sem aulas
+realizadas apresentaram «Sem dados». O primeiro ensaio deste documento
+usava apenas uma aula realizada, pelo que o valor inicial era 100,00%.
+
+T10 e T19 a T25
+O CSV da seleção, sem 200077, produziu 99 candidatos em Python.
+Foram testadas pesquisas em vazio, com uma ficha, nos extremos e sem
+correspondência. As chaves 200001 e 200014 têm resto 9 na divisão por 13.
+O encadeamento e a sondagem linear recusaram repetição, preservaram a
+segunda chave após remoção da primeira e permitiram reinserir a primeira.
+Para 211000, a árvore de 1000 elementos desordenados teve 19 níveis e
+8 comparações. A entrada crescente produziu 1000 níveis e 1000 comparações.
+Aplicou-se descerNoHeap do JAR, de baixo para cima, às chaves 200003,
+200001, 200004, 200002 e 200005. Verificou-se cada par pai-filho no vetor
+[200005, 200003, 200004, 200002, 200001]. O HeapSort devolveu as cinco
+chaves em ordem crescente. A ordenação por inserção de 100 fichas coincidiu
+com a sequência de referência, incluindo os campos de cada docente.
+Os resumos foram recalculados a partir dos CSV originais. Os três ficheiros
+coincidiram byte a byte com os entregues. As 660 medições foram preservadas.

@@ -1,0 +1,460 @@
+﻿TRABALHO PRÁTICO DE LTC
+Sistema de gestão de presenças de docentes
+
+Primeira execução
+Abrir o PowerShell na pasta que contém este ficheiro. Numa instalação nova,
+seguir as secções 1 a 5 e depois a secção 11 para abrir o posto Java.
+Se já foram carregados os 450 registos dos sete CSV e ainda não há contas,
+começar na secção 4. A secção 6 permite testar a validação sem gravar dados.
+
+1. Ambiente testado
+
+- Windows 11 de 64 bits, PowerShell e SQL Server 2025, versão 17.0.1000.7.
+- SQL Server Management Studio 22 para executar os scripts SQL.
+- Python 3.13.17 com pyodbc 5.2.0 e Microsoft ODBC Driver 18 for SQL Server.
+- PHP 8.4.27 x64 NTS com a extensão pdo_sqlsrv 5.13.3 e Microsoft ODBC Driver 18.
+
+Para instalar a dependência Python:
+
+    python -m pip install pyodbc==5.2.0
+
+O Microsoft ODBC Driver 18 é comum ao Python e ao PHP e instala-se uma vez.
+A extensão pdo_sqlsrv não vem com o PHP. Para a instalar:
+
+1. Descarregar Microsoft Drivers for PHP for SQL Server, para Windows, em
+   https://learn.microsoft.com/sql/connect/php/download-drivers-php-sql-server
+2. Copiar para a pasta ext do PHP a DLL pdo_sqlsrv que corresponde ao PHP
+   instalado. Para o ambiente testado: PHP 8.4, nts e x64.
+3. Abrir o php.ini indicado por php --ini. Se não existir, copiar
+   php.ini-development para php.ini na pasta do PHP. Confirmar que tem
+   extension_dir = "ext" e acrescentar uma linha com o nome da DLL copiada:
+
+    extension=nome_da_dll_copiada.dll
+
+Para confirmar a extensão PHP:
+
+    php -m
+
+A lista deve incluir pdo_sqlsrv. Executar os comandos deste ficheiro a partir
+da raiz do projeto.
+
+2. Criar e configurar a base de dados
+
+Para uma instalação nova, ligar ao servidor no SSMS com uma conta com
+permissão para criar bases e tabelas. Abrir e executar o ficheiro completo:
+
+    base_dados/Criar_BaseDados.sql
+
+O script cria LTC_Presencas nas pastas predefinidas da instância. Cria as
+12 tabelas, as relações, as restrições e os índices numa única transação.
+As tabelas ficam vazias até à importação dos CSV e à criação das contas.
+
+Se LTC_Presencas já existir, o script interrompe a instalação e preserva
+os dados. Não é um script de atualização de versões antigas. Se a base
+já estiver completa, avançar para a configuração do acesso Java.
+
+Para o posto Java, criar no SSMS um login ltc_java com Autenticação SQL e
+uma palavra-passe própria para a instalação. A instância deve aceitar
+Autenticação SQL. Depois de criar o login, executar:
+
+    base_dados/Configurar_Utilizador_Java.sql
+
+O script mapeia o login à base LTC_Presencas e dá-lhe acesso às consultas
+do posto e à inserção de presenças. A palavra-passe é fornecida ao posto
+pela variável LTC_DB_PASSWORD.
+
+Os três componentes usam localhost, porta 1433 e a base LTC_Presencas por
+predefinição. Python e PHP ligam com a identidade Windows do processo.
+A instância tem de ter o protocolo TCP/IP ativo na porta 1433. Se a ligação
+falhar, abrir o SQL Server Configuration Manager, ativar TCP/IP nos
+protocolos da instância, confirmar a porta em IPAll e reiniciar o serviço.
+Se for necessário mudar o servidor ou a porta, definir as variáveis no
+PowerShell antes de executar os programas, por exemplo:
+
+    $env:LTC_DB_HOST = 'nome-do-servidor'
+    $env:LTC_DB_PORT = '1433'
+
+LTC_DB_NAME permite escolher outra base já instalada para ensaios isolados.
+A confiança no certificado da instância é a configuração usada neste
+ambiente local de desenvolvimento.
+
+Testes de ligação:
+
+    python .\codigo_fonte\python\testar_ligacao.py
+    php .\codigo_fonte\php\testar_ligacao.php
+
+Os dois comandos devem devolver Base de dados: LTC_Presencas.
+
+3. Pré-visualizar e importar dados em Python
+
+Os CSV fornecidos estão em dados/Ficheiros-apoio-trabalho-pratico-LTC/.
+O programa processar_importacao.py recebe a operação (previsualizar ou
+importar), a tabela e o caminho do CSV. A pré-visualização só lê dados.
+A importação volta a validar e exige --confirmar para gravar.
+
+Exemplo com docentes. Executar na raiz do projeto:
+
+    $programa = '.\codigo_fonte\python\processar_importacao.py'
+    $dadosBase = '.\dados\Ficheiros-apoio-trabalho-pratico-LTC\Dados_Base'
+    $csv = Join-Path $dadosBase 'docentes.csv'
+    python $programa previsualizar docentes $csv
+
+A consola apresenta a linha de origem, a classificação, o motivo e os
+campos normalizados. Numa base vazia, esperar 12 CANDIDATO. Se os docentes
+já estiverem carregados, esperar 12 DUPLICADO_BD.
+
+Para importar apenas essa tabela, executar na mesma janela:
+
+    python $programa importar docentes $csv --confirmar
+
+Para instalar de raiz, usar o bloco seguinte. Este já inclui os docentes.
+Se o exemplo anterior tiver sido executado, a primeira tabela terá 12
+duplicados e zero inserções. As restantes seguem a ordem obrigatória.
+
+    $dadosBase = '.\dados\Ficheiros-apoio-trabalho-pratico-LTC\Dados_Base'
+    $tabelas = @('docentes', 'disciplinas', 'turmas', 'salas', 'atribuicoes', 'horarios', 'aulas')
+    foreach ($tabela in $tabelas) {
+        python .\codigo_fonte\python\processar_importacao.py importar $tabela (Join-Path $dadosBase "$tabela.csv") --confirmar
+        if ($LASTEXITCODE -ne 0) { break }
+    }
+
+Numa base vazia, verificar os totais inseridos pela mesma ordem: 12, 6, 4,
+4, 12, 24 e 388. Se algum total for diferente, inspecionar as ocorrências
+antes de carregar a tabela seguinte. Repetir a carga deve inserir zero.
+
+Os dois tipos de comando aceitam --ocorrencias seguido de um caminho para
+guardar o CSV de resultados. Usar um novo nome em cada execução. Se o
+ficheiro já existir ou a pasta não existir, nada é gravado na base. Sem
+--confirmar, o comando de importação recusa gravar. Na pré-visualização, as
+linhas aceites são CANDIDATO. Na importação passam a INSERIDO após a
+confirmação da transação. Uma falha SQL durante as inserções reverte a execução.
+
+4. Criar o administrador e arrancar o portal PHP
+
+Os sete CSV fornecem dados de planeamento. Depois da carga inicial há
+450 registos, zero contas e zero presenças. Criar o administrador uma
+única vez, com uma palavra-passe de pelo menos 8 caracteres e até 72 bytes.
+O PowerShell pede a palavra-passe localmente e remove a variável no fim.
+
+    $senhaLtc = Read-Host 'Palavra-passe do administrador' -AsSecureString
+    $env:LTC_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', $senhaLtc).Password
+    try {
+        php .\codigo_fonte\php\criar_administrador.php admin
+    } finally {
+        Remove-Item Env:\LTC_ADMIN_PASSWORD
+        $senhaLtc.Dispose()
+    }
+
+O resultado esperado na instalação inicial é Conta de administrador criada.
+Uma nova execução, com uma palavra-passe válida, recusa criar outro administrador.
+
+Arrancar o portal a partir da raiz do projeto:
+
+    php -S 127.0.0.1:8000 -t .\codigo_fonte\php\public
+
+Abrir http://127.0.0.1:8000/ e entrar com o utilizador criado. Numa base
+carregada, Gerir docentes mostra os 12 docentes. Manter o terminal do servidor
+aberto durante o teste.
+O botão Terminar sessão, na página inicial, fecha a sessão de administrador.
+Se o portal mostrar Serviço indisponível, confirmar que o SQL Server está
+ligado e as variáveis LTC_DB_*. O motivo aparece no terminal do servidor.
+Se a porta 8000 estiver ocupada, usar outra no comando e no endereço.
+
+5. Ativar ou repor a palavra-passe de um docente
+
+1. Em Gerir docentes, escolher Editar num docente ativo, por exemplo, 100001
+   (Ana Almeida), e clicar em Enviar ativação.
+2. Na caixa de correio simulada, confirmar o destinatário e abrir a ligação
+   completa, incluindo o código depois de #. Pode ser aberta numa janela
+   privada, sem sessão de administrador.
+3. Introduzir a mesma palavra-passe nos dois campos. Esta deve ter pelo menos
+   oito caracteres e até 72 bytes. O PHP guarda o hash bcrypt com custo 12,
+   usando o salt automático do password_hash.
+4. Confirmar que aparece Palavra-passe definida. Abrir a mesma ligação e
+   tentar submeter novamente. A página deve recusar o pedido.
+5. Para testar a reposição, enviar uma ligação nova para o mesmo docente.
+   As ligações anteriores por usar ficam inválidas. O hash da palavra-passe
+   antiga só é substituído ao confirmar a nova palavra-passe.
+
+No posto Java (secção 11), usar o número mecanográfico e a palavra-passe
+definida na ativação. A credencial SQL de ltc_java serve para ligar o
+posto à base. Para preparar uma aula elegível, consultar o guião de defesa.
+
+As ligações são válidas por 30 minutos. A caixa simulada guarda as mensagens
+na sessão administrativa. O código de ativação é aleatório e a tabela
+ativacoes_conta guarda o seu hash SHA-256, os instantes em UTC e o estado de uso.
+
+6. Reproduzir os testes dos CSV com erros
+
+Os blocos das secções 6 a 9 criam pastas temporárias e mostram o caminho.
+Executar cada bloco completo para obter novos destinos em cada repetição.
+A pasta testes_e_resultados contém as evidências de referência da entrega.
+
+Depois de carregar os sete CSV base, executar a pré-visualização dos conjuntos
+mistos. Estes testes não inserem registos.
+
+    $ocorrencias = Join-Path $env:TEMP ('LTC_ocorrencias_' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $ocorrencias -ErrorAction Stop | Out-Null
+    Write-Output $ocorrencias
+    $dadosAlg = '.\dados\Ficheiros-apoio-trabalho-pratico-LTC\Dados_Algoritmos'
+    python .\codigo_fonte\python\processar_importacao.py previsualizar docentes (Join-Path $dadosAlg 'docentes_135_com_erros.csv') --ocorrencias (Join-Path $ocorrencias 'teste_docentes_135.csv')
+    python .\codigo_fonte\python\processar_importacao.py previsualizar horarios (Join-Path $dadosAlg 'horarios_6_com_erros.csv') --ocorrencias (Join-Path $ocorrencias 'teste_horarios_6.csv')
+
+Resultados esperados:
+
+    Ficheiro                 Candidatos  Inválidos  Duplicados CSV  Duplicados BD
+    docentes_135_com_erros        100         20        10                5
+    horarios_6_com_erros            1          3         1                1
+
+    Compare-Object (Get-Content (Join-Path $dadosAlg 'ocorrencias_esperadas_docentes_135.csv')) (Get-Content (Join-Path $ocorrencias 'teste_docentes_135.csv')) -SyncWindow 0
+    Compare-Object (Get-Content (Join-Path $dadosAlg 'ocorrencias_esperadas_horarios_6.csv')) (Get-Content (Join-Path $ocorrencias 'teste_horarios_6.csv')) -SyncWindow 0
+
+Os comandos Compare-Object devem terminar sem mostrar diferenças. Se os
+ficheiros de saída já existirem, escolher nomes novos nos dois comandos.
+
+7. Reproduzir as medições Java
+
+Os resultados entregues em testes_e_resultados/ estão agrupados em
+medicoes_java.csv e medicoes_pesquisas_java.csv. A coluna docentes indica
+a dimensão de cada ensaio. Para repetir os ensaios, o bloco seguinte usa
+o JAR distribuído e cria uma subpasta com um CSV por dimensão e tipo de
+ensaio. Os dois resumos reúnem as três dimensões.
+
+    $dadosAlg = '.\dados\Ficheiros-apoio-trabalho-pratico-LTC\Dados_Algoritmos'
+    $resultadosJava = Join-Path $env:TEMP ('ensaio_java_' + (Get-Date -Format 'yyyyMMdd_HHmmss_fff'))
+    New-Item -ItemType Directory -Path $resultadosJava -ErrorAction Stop | Out-Null
+    Write-Output $resultadosJava
+    $ordens = @()
+    $pesquisas = @()
+    foreach ($n in 100, 1000, 10000) {
+        $entrada = Join-Path $dadosAlg "docentes_${n}_desordenados.csv"
+        $saidaOrdem = Join-Path $resultadosJava "ordenacao_${n}.csv"
+        $saidaPesquisa = Join-Path $resultadosJava "pesquisa_${n}.csv"
+        .\aplicacao_java\iniciar.bat --tecnico $entrada --medir $saidaOrdem
+        if ($LASTEXITCODE -ne 0) { throw "Falhou a ordenação para $n docentes." }
+        .\aplicacao_java\iniciar.bat --tecnico $entrada --medir-pesquisas $saidaPesquisa
+        if ($LASTEXITCODE -ne 0) { throw "Falhou a pesquisa para $n docentes." }
+        $ordens += $saidaOrdem
+        $pesquisas += $saidaPesquisa
+    }
+    $resumir = '.\codigo_fonte\python\resumir_medicoes_java.py'
+    python $resumir @ordens --saida (Join-Path $resultadosJava 'resumo_ordenacao.csv')
+    python $resumir @pesquisas --saida (Join-Path $resultadosJava 'resumo_pesquisa.csv')
+
+Esperam-se 360 medições de ordenação (36 grupos) e 120 de pesquisa
+(12 grupos). São cinco aquecimentos e dez repetições por combinação.
+A ordenação compara quatro algoritmos com os mesmos dados em ordem
+original, crescente e inversa. Na pesquisa, os dois algoritmos consultam
+o mesmo vetor ordenado em lotes de 1 000 chaves, com sucesso e insucesso.
+Os lotes de sucesso incluem os extremos e usam uma semente fixa para as
+outras chaves. A medição exclui leitura, preparação e escrita. Os CSV usam
+nanossegundos por execução de ordenação ou lote de pesquisa. O resumo
+inclui mediana, quartis inclusivos, intervalo interquartil e comparações.
+
+8. Exportar dados com Python
+
+Executar a partir da raiz do trabalho. Os ficheiros de destino devem ser novos.
+
+    $exportacoes = Join-Path $env:TEMP ('LTC_exportacoes_' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $exportacoes -ErrorAction Stop | Out-Null
+    Write-Output $exportacoes
+    $exportar = '.\codigo_fonte\python\exportar_dados.py'
+    python $exportar docentes (Join-Path $exportacoes 'export_docentes.csv') --chave nome --algoritmo heap
+    python $exportar horarios (Join-Path $exportacoes 'export_horarios.csv') --chave dia --algoritmo insercao
+    python $exportar aulas (Join-Path $exportacoes 'export_aulas.csv') --chave data --algoritmo heap
+    python $exportar presencas (Join-Path $exportacoes 'export_presencas.csv') --chave instante --algoritmo heap
+
+Para docentes, a chave também pode ser numero. Ambos os algoritmos estão
+disponíveis para os quatro tipos. A exportação só lê a base LTC_Presencas.
+Docentes e horários usam os cabeçalhos dos CSV de importação. O CSV de aulas
+inclui dados do horário e destina-se a consulta. O CSV de presenças usa
+instantes UTC em ISO 8601 com o sufixo Z. O motivo é o da última alteração
+administrativa. Os anteriores ficam no histórico do portal.
+
+Na instalação inicial devem sair 12 docentes, 24 horários e 388 aulas.
+Comparar os três primeiros CSV com os homónimos de testes_e_resultados.
+Sem registos no posto, a exportação de presenças contém só o cabeçalho.
+demonstracao_presenca_exportada.csv corresponde a um ensaio isolado
+com uma presença JAVA. export_presencas.csv é o ensaio da Figura 21 do
+relatório, com duas presenças. Não importar esta demonstração nem o CSV enriquecido
+de aulas. Após alterações no portal, os valores exportados podem diferir.
+
+9. Medir e resumir as ordenações em Python
+
+    $tempos = Join-Path $env:TEMP ('LTC_tempos_' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $tempos -ErrorAction Stop | Out-Null
+    Write-Output $tempos
+    $dadosAlg = '.\dados\Ficheiros-apoio-trabalho-pratico-LTC\Dados_Algoritmos'
+    $entradas = foreach ($n in 100, 1000, 10000) {
+        Join-Path $dadosAlg "docentes_${n}_desordenados.csv"
+    }
+    $bruto = (Join-Path $tempos 'medicoes_python_novo.csv')
+    python .\codigo_fonte\python\medir_ordenacoes_python.py @entradas --saida $bruto
+    python .\codigo_fonte\python\resumir_medicoes_java.py $bruto --saida (Join-Path $tempos 'resumo_medicoes_python_novo.csv')
+
+Usa os mesmos algoritmos da exportação e a chave número mecanográfico.
+São cinco aquecimentos e dez repetições por algoritmo, dimensão e ordem
+inicial. Cada repetição ordena uma cópia dos mesmos registos e conta as
+comparações de chaves. A leitura, a preparação das cópias, a validação e a
+escrita ficam fora do intervalo cronometrado. O resumo reúne 180 medições
+em 18 grupos e usa quartis inclusivos e tempos em nanossegundos por execução.
+
+10. Utilizar e testar o portal
+
+Presenças e indicadores
+- Em Consultar presenças, filtrar por docente, disciplina, turma ou datas.
+  Para testar o histórico, anular e repor uma presença de teste com motivos
+  distintos. Confirmar os estados, o administrador e a hora em Lisboa.
+- Em Registar presença manual, usar uma aula já iniciada, sem presença e
+  que não esteja cancelada. Indicar o instante em Lisboa e o motivo. O
+  instante tem de estar entre 15 minutos antes do início e o fim da aula.
+  Confirmar a origem ADMINISTRACAO, o docente e o instante de gravação.
+- Com duas aulas REALIZADAS e uma presença REGISTADA, os indicadores
+  devem mostrar uma falta e 50,00%. Ao anular, devem mostrar duas faltas
+  e 0,00%. Ao repor, voltam a 50,00%. Aulas PREVISTAS e CANCELADAS não
+  contam. Um docente sem aulas realizadas apresenta Sem dados.
+
+Aulas e horários
+- Em Gerir horários, escolher uma atribuição, sala, dia semanal, horas e
+  vigência que inclua esse dia. Testar conflitos de docente, turma e sala.
+  Horas consecutivas são aceites. Só se pode editar ou eliminar um horário
+  sem aulas. A edição conserva o código e repete a validação de conflitos.
+- Em Gerir aulas, criar uma aula numa data livre, no dia semanal e durante
+  a vigência do horário. O atalho Criar aula para este horário preenche a
+  seleção. Uma aula futura, prevista e sem presenças pode mudar para outra
+  data livre do mesmo horário, com motivo. Confirmar ambas as datas e o
+  motivo no histórico.
+- Marcar como realizada uma aula PREVISTA cuja hora de fim já passou e
+  confirmar o efeito nos indicadores. Cancelar outra aula PREVISTA com
+  motivo. Confirmar o novo estado, motivo e autor no histórico. Consultar
+  as presenças existentes após o cancelamento.
+
+Atribuições e dados de base
+- Em Gerir atribuições, associar um docente a um par disciplina e turma
+  do mesmo ano. Cada par admite um docente. Numa atribuição sem aulas,
+  pode-se trocar o docente (os horários são revalidados) ou eliminar a
+  atribuição (os horários associados são eliminados).
+- Em Gerir turmas, indicar código, curso e ano de 1 a 3. Em Gerir
+  disciplinas, indicar código, nome, ano e semestre. Alterações de ano
+  têm de respeitar as atribuições existentes. Só é possível eliminar
+  turmas e disciplinas sem atribuições.
+- Em Gerir salas, indicar código, edifício e capacidade inteira positiva.
+  Só é possível eliminar salas sem horários. Os códigos de turmas,
+  disciplinas e salas são conservados nas edições.
+- Em Gerir docentes, indicar número de seis algarismos, nome, email
+  @ispgaya.pt e estado. Inativar impede o login Java. Inativar ou mudar
+  o email invalida as ativações pendentes. Só é possível eliminar um
+  docente sem atribuições, conta ou presenças.
+
+11. Executar e reconstruir a aplicação Java
+
+O diretório aplicacao_java contém PresencasDocentes.jar, iniciar.bat,
+o runtime de Windows de 64 bits e o exemplo de configuração externa.
+
+Para configurar a ligação do posto, copiar config.exemplo.properties
+para config.properties na mesma pasta do JAR e ajustar as propriedades
+LTC_DB_HOST, LTC_DB_PORT, LTC_DB_NAME e LTC_DB_USER se necessário. As variáveis de
+ambiente com os mesmos nomes têm prioridade sobre o ficheiro.
+O login SQL é ltc_java. Definir LTC_DB_PASSWORD apenas no terminal usado
+para arrancar o posto. Não guardar a palavra-passe no ficheiro de configuração.
+
+    $senhaPosto = Read-Host 'Palavra-passe SQL de ltc_java' -AsSecureString
+    try {
+        $env:LTC_DB_PASSWORD = [System.Net.NetworkCredential]::new('', $senhaPosto).Password
+        .\aplicacao_java\iniciar.bat
+    } finally {
+        Remove-Item Env:\LTC_DB_PASSWORD
+        $senhaPosto.Dispose()
+    }
+
+Se o posto não conseguir ligar ao SQL Server, o motivo aparece no terminal.
+
+Para usar o modo técnico, indicar --tecnico e os argumentos do modo.
+Exemplo de pesquisa sequencial num CSV do professor:
+
+    $ficheiro = '.\dados\Ficheiros-apoio-trabalho-pratico-LTC\Dados_Algoritmos\docentes_100_desordenados.csv'
+    .\aplicacao_java\iniciar.bat --tecnico $ficheiro 200077
+
+Deve encontrar Olívia Silva numa comparação. O comando --ajuda mostra
+os dois modos. Também é possível executar o JAR com o java.exe incluído:
+
+    .\aplicacao_java\runtime\bin\java.exe -jar .\aplicacao_java\PresencasDocentes.jar --ajuda
+
+As listagens do modo técnico mostram 20 registos por página. Premir Enter
+para ver a página seguinte ou escrever sair para terminar a listagem. Se a
+saída for redirecionada para um ficheiro, a listagem é escrita completa.
+
+Para repetir os testes do modo técnico sem credenciais SQL, executar
+um comando de cada vez e escrever sair nos modos interativos.
+
+    $dadosAlg = '.\dados\Ficheiros-apoio-trabalho-pratico-LTC\Dados_Algoritmos'
+    $posto = '.\aplicacao_java\iniciar.bat'
+    $cem = Join-Path $dadosAlg 'docentes_100_desordenados.csv'
+    & $posto --tecnico $cem --comparar
+    & $posto --tecnico $cem --lista 200077
+    & $posto --tecnico $cem --selecao
+    & $posto --tecnico $cem --dispersao
+    & $posto --tecnico $cem --sondagem 3
+    & $posto --tecnico (Join-Path $dadosAlg 'docentes_1000_desordenados.csv') --arvore
+    & $posto --tecnico (Join-Path $dadosAlg 'docentes_1000_ordenados.csv') --arvore
+    & $posto --tecnico $cem --arvore-vazia
+    & $posto --tecnico '.\dados\Ficheiros-apoio-trabalho-pratico-LTC\Dados_Base\aulas.csv' --aulas
+
+- Na seleção, escrever remover 200077 e depois exportar selecao_local.csv
+  com um nome livre. Escrever desfazer e listar para voltar a 100 fichas.
+  Após sair, conferir os 99 candidatos na base inicial sem os importar.
+
+    python .\codigo_fonte\python\processar_importacao.py previsualizar docentes .\selecao_local.csv
+
+- No encadeamento, procurar 200001 e procurar 200014 demonstra a colisão.
+  Na sondagem, executar remover 200033, procurar 200075 e inserir 200033
+  em linhas distintas. A pesquisa continua a encontrar 200075.
+- A opção --lista procura 200077 na lista ligada, remove-o só em memória e
+  mostra os 99 docentes restantes.
+- Em --arvore-vazia, escrever inserir 200001, inserir 200014 e listar. Os
+  registos vêm do CSV e a listagem sai por ordem de número.
+- Nas duas árvores com 1000 docentes, escrever procurar 211000.
+  Esperam-se 8 e 1000 comparações.
+- Em Aulas, usar ordenar codigo e depois binaria A00267. Repetir após
+  ordenar data. A pesquisa binária exige ordem por código. O comando
+  sequencial A00267 funciona em ambas as ordens.
+
+Só para reconstruir o pacote, usar um JDK 21 de 64 bits para Windows, com
+java e jlink no PATH, e Maven. Versões testadas: Eclipse Temurin 21.0.13+9
+e Apache Maven 3.9.16. A partir da raiz do projeto:
+
+    .\codigo_fonte\java\gerar_distribuicao.ps1
+
+Se o Windows bloquear a execução de scripts, usar este comando. A exceção
+aplica-se só a esta execução e não altera a configuração do computador:
+
+    powershell -ExecutionPolicy Bypass -File .\codigo_fonte\java\gerar_distribuicao.ps1
+
+O argumento -Offline funciona se as dependências Maven já estiverem na
+cache. O script atualiza o JAR da entrega e gera o runtime se estiver em
+falta.
+
+12. Teste integrado
+
+Os resultados do teste integrado estão em
+testes_e_resultados/teste_integrado_entrega.txt. O ensaio usou uma
+instalação SQL temporária e executou as classes de
+autenticação e registo do JAR com o runtime da entrega. Validou a ativação,
+a reposição, a presença única, as correções, os indicadores e a exportação.
+O ensaio final também executou o registo pela janela do posto. A matriz
+em testes_e_resultados/matriz_testes.csv reúne preparação, resultado
+esperado, resultado observado e evidência.
+
+A matriz contém 32 casos. T01 a T04 e T17 cobrem a carga e a reversão.
+T05 a T09 e T12 a T16 verificam o portal e o posto. T11 e T18 cobrem
+as exportações. T10 e T19 a T25 documentam os algoritmos e os resumos.
+T26 a T32 pertencem ao ensaio final, descrito em ensaio_final.txt.
+Para testar recusas, tentar aceder à gestão numa janela privada,
+reutilizar uma ativação e submeter uma correção sem motivo. Confirmar
+que o histórico não muda. Reservar as falhas SQL induzidas, alterações
+de contas e aulas artificiais para uma instalação de ensaio independente.
+
+13. Demonstração
+
+Seguir documentacao/Guiao_Defesa_LTC.pdf para preparar uma aula elegível,
+conduzir a demonstração e explicar os ensaios.

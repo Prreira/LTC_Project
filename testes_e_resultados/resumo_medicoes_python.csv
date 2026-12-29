@@ -1,0 +1,19 @@
+﻿ficheiro;cenario;algoritmo;docentes;repeticoes;operacoes_por_repeticao;mediana_ns;q1_ns;q3_ns;iqr_ns;comparacoes
+docentes_100_desordenados.csv;original;Insertion Sort;100;10;1;586200.00;466000.00;759200.00;293200.00;2453
+docentes_100_desordenados.csv;original;HeapSort;100;10;1;285850.00;280200.00;687350.00;407150.00;1030
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;10;1;79950.00;70650.00;84325.00;13675.00;99
+docentes_100_desordenados.csv;ordenado;HeapSort;100;10;1;794700.00;336550.00;1017650.00;681100.00;1081
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;10;1;1363900.00;1012400.00;1697150.00;684750.00;4950
+docentes_100_desordenados.csv;inverso;HeapSort;100;10;1;258900.00;257275.00;403500.00;146225.00;944
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;10;1;78595050.00;73055550.00;95038550.00;21983000.00;260094
+docentes_1000_desordenados.csv;original;HeapSort;1000;10;1;6255100.00;5235950.00;7452250.00;2216300.00;16804
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;10;1;269900.00;269125.00;550300.00;281175.00;999
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;10;1;8415750.00;6496225.00;10462775.00;3966550.00;17583
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;10;1;164573300.00;141093000.00;197786225.00;56693225.00;499500
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;10;1;5764800.00;4445750.00;6524825.00;2079075.00;15965
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;10;1;12048524450.00;11745521925.00;14061292350.00;2315770425.00;25352606
+docentes_10000_desordenados.csv;original;HeapSort;10000;10;1;121129450.00;120637375.00;122854725.00;2217350.00;235311
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;10;1;5203350.00;5174225.00;5595325.00;421100.00;9999
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;10;1;158401200.00;143502575.00;181493450.00;37990875.00;244460
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;10;1;23440526600.00;22332006200.00;24951167475.00;2619161275.00;49995000
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;10;1;112552850.00;111327775.00;113554700.00;2226925.00;226682

@@ -1,0 +1,13 @@
+﻿ficheiro;cenario;algoritmo;docentes;repeticoes;operacoes_por_repeticao;mediana_ns;q1_ns;q3_ns;iqr_ns;comparacoes
+docentes_100_desordenados.csv;sucesso;Pesquisa sequencial;100;10;1000;368900.00;296200.00;428225.00;132025.00;51119
+docentes_100_desordenados.csv;sucesso;Pesquisa binária;100;10;1000;399400.00;383025.00;414325.00;31300.00;5826
+docentes_100_desordenados.csv;insucesso;Pesquisa sequencial;100;10;1000;828700.00;803750.00;2098850.00;1295100.00;100000
+docentes_100_desordenados.csv;insucesso;Pesquisa binária;100;10;1000;91500.00;90925.00;92600.00;1675.00;6797
+docentes_1000_desordenados.csv;sucesso;Pesquisa sequencial;1000;10;1000;2555850.00;2552325.00;2852050.00;299725.00;506119
+docentes_1000_desordenados.csv;sucesso;Pesquisa binária;1000;10;1000;541600.00;535950.00;556650.00;20700.00;8980
+docentes_1000_desordenados.csv;insucesso;Pesquisa sequencial;1000;10;1000;5816850.00;5704675.00;5920325.00;215650.00;1000000
+docentes_1000_desordenados.csv;insucesso;Pesquisa binária;1000;10;1000;96800.00;93450.00;149950.00;56500.00;9787
+docentes_10000_desordenados.csv;sucesso;Pesquisa sequencial;10000;10;1000;50377300.00;49485600.00;51088100.00;1602500.00;4858119
+docentes_10000_desordenados.csv;sucesso;Pesquisa binária;10000;10;1000;523500.00;412050.00;838100.00;426050.00;12399
+docentes_10000_desordenados.csv;insucesso;Pesquisa sequencial;10000;10;1000;91976600.00;85963575.00;97011900.00;11048325.00;10000000
+docentes_10000_desordenados.csv;insucesso;Pesquisa binária;10000;10;1000;106850.00;106325.00;107200.00;875.00;13777

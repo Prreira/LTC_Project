@@ -1,0 +1,181 @@
+﻿ficheiro;cenario;algoritmo;docentes;repeticao;operacoes;tempo_ns;comparacoes
+docentes_100_desordenados.csv;original;Insertion Sort;100;1;1;687200;2453
+docentes_100_desordenados.csv;original;Insertion Sort;100;2;1;1017100;2453
+docentes_100_desordenados.csv;original;Insertion Sort;100;3;1;532200;2453
+docentes_100_desordenados.csv;original;Insertion Sort;100;4;1;470800;2453
+docentes_100_desordenados.csv;original;Insertion Sort;100;5;1;464400;2453
+docentes_100_desordenados.csv;original;Insertion Sort;100;6;1;783200;2453
+docentes_100_desordenados.csv;original;Insertion Sort;100;7;1;1568100;2453
+docentes_100_desordenados.csv;original;Insertion Sort;100;8;1;640200;2453
+docentes_100_desordenados.csv;original;Insertion Sort;100;9;1;454500;2453
+docentes_100_desordenados.csv;original;Insertion Sort;100;10;1;453700;2453
+docentes_100_desordenados.csv;original;HeapSort;100;1;1;280200;1030
+docentes_100_desordenados.csv;original;HeapSort;100;2;1;278900;1030
+docentes_100_desordenados.csv;original;HeapSort;100;3;1;277300;1030
+docentes_100_desordenados.csv;original;HeapSort;100;4;1;280200;1030
+docentes_100_desordenados.csv;original;HeapSort;100;5;1;289000;1030
+docentes_100_desordenados.csv;original;HeapSort;100;6;1;282700;1030
+docentes_100_desordenados.csv;original;HeapSort;100;7;1;490700;1030
+docentes_100_desordenados.csv;original;HeapSort;100;8;1;898500;1030
+docentes_100_desordenados.csv;original;HeapSort;100;9;1;831000;1030
+docentes_100_desordenados.csv;original;HeapSort;100;10;1;752900;1030
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;1;1;106800;99
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;2;1;63700;99
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;3;1;133900;99
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;4;1;78200;99
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;5;1;82000;99
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;6;1;76800;99
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;7;1;81700;99
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;8;1;85100;99
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;9;1;65500;99
+docentes_100_desordenados.csv;ordenado;Insertion Sort;100;10;1;68600;99
+docentes_100_desordenados.csv;ordenado;HeapSort;100;1;1;1037100;1081
+docentes_100_desordenados.csv;ordenado;HeapSort;100;2;1;1053900;1081
+docentes_100_desordenados.csv;ordenado;HeapSort;100;3;1;1021300;1081
+docentes_100_desordenados.csv;ordenado;HeapSort;100;4;1;1006700;1081
+docentes_100_desordenados.csv;ordenado;HeapSort;100;5;1;875000;1081
+docentes_100_desordenados.csv;ordenado;HeapSort;100;6;1;714400;1081
+docentes_100_desordenados.csv;ordenado;HeapSort;100;7;1;459700;1081
+docentes_100_desordenados.csv;ordenado;HeapSort;100;8;1;295500;1081
+docentes_100_desordenados.csv;ordenado;HeapSort;100;9;1;295400;1081
+docentes_100_desordenados.csv;ordenado;HeapSort;100;10;1;295400;1081
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;1;1;1649900;4950
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;2;1;1745700;4950
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;3;1;1304400;4950
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;4;1;1712900;4950
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;5;1;3531200;4950
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;6;1;1278800;4950
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;7;1;1423400;4950
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;8;1;923600;4950
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;9;1;912300;4950
+docentes_100_desordenados.csv;inverso;Insertion Sort;100;10;1;911900;4950
+docentes_100_desordenados.csv;inverso;HeapSort;100;1;1;259800;944
+docentes_100_desordenados.csv;inverso;HeapSort;100;2;1;757600;944
+docentes_100_desordenados.csv;inverso;HeapSort;100;3;1;410300;944
+docentes_100_desordenados.csv;inverso;HeapSort;100;4;1;255700;944
+docentes_100_desordenados.csv;inverso;HeapSort;100;5;1;258000;944
+docentes_100_desordenados.csv;inverso;HeapSort;100;6;1;257500;944
+docentes_100_desordenados.csv;inverso;HeapSort;100;7;1;387900;944
+docentes_100_desordenados.csv;inverso;HeapSort;100;8;1;257200;944
+docentes_100_desordenados.csv;inverso;HeapSort;100;9;1;251400;944
+docentes_100_desordenados.csv;inverso;HeapSort;100;10;1;408700;944
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;1;1;66617400;260094
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;2;1;71880700;260094
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;3;1;130430200;260094
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;4;1;77938900;260094
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;5;1;99639900;260094
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;6;1;111337400;260094
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;7;1;79251200;260094
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;8;1;81234500;260094
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;9;1;76580100;260094
+docentes_1000_desordenados.csv;original;Insertion Sort;1000;10;1;63053900;260094
+docentes_1000_desordenados.csv;original;HeapSort;1000;1;1;6197700;16804
+docentes_1000_desordenados.csv;original;HeapSort;1000;2;1;5899100;16804
+docentes_1000_desordenados.csv;original;HeapSort;1000;3;1;4719100;16804
+docentes_1000_desordenados.csv;original;HeapSort;1000;4;1;4821000;16804
+docentes_1000_desordenados.csv;original;HeapSort;1000;5;1;6671500;16804
+docentes_1000_desordenados.csv;original;HeapSort;1000;6;1;5014900;16804
+docentes_1000_desordenados.csv;original;HeapSort;1000;7;1;7712500;16804
+docentes_1000_desordenados.csv;original;HeapSort;1000;8;1;6312500;16804
+docentes_1000_desordenados.csv;original;HeapSort;1000;9;1;9873700;16804
+docentes_1000_desordenados.csv;original;HeapSort;1000;10;1;9693500;16804
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;1;1;955900;999
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;2;1;642600;999
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;3;1;950500;999
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;4;1;273400;999
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;5;1;270500;999
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;6;1;269000;999
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;7;1;268700;999
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;8;1;269200;999
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;9;1;269100;999
+docentes_1000_desordenados.csv;ordenado;Insertion Sort;1000;10;1;269300;999
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;1;1;11867300;17583
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;2;1;16128500;17583
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;3;1;9615200;17583
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;4;1;10745300;17583
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;5;1;8247000;17583
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;6;1;6383500;17583
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;7;1;6834400;17583
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;8;1;6151900;17583
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;9;1;8584500;17583
+docentes_1000_desordenados.csv;ordenado;HeapSort;1000;10;1;4940400;17583
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;1;1;167732000;499500
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;2;1;283640200;499500
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;3;1;161414600;499500
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;4;1;184569500;499500
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;5;1;113026700;499500
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;6;1;123152400;499500
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;7;1;219897900;499500
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;8;1;139769600;499500
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;9;1;202191800;499500
+docentes_1000_desordenados.csv;inverso;Insertion Sort;1000;10;1;145063200;499500
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;1;1;4291400;15965
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;2;1;5515700;15965
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;3;1;6533900;15965
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;4;1;6497600;15965
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;5;1;6013900;15965
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;6;1;4847300;15965
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;7;1;4229100;15965
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;8;1;8253200;15965
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;9;1;4311900;15965
+docentes_1000_desordenados.csv;inverso;HeapSort;1000;10;1;6712400;15965
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;1;1;14485909500;25352606
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;2;1;11687637000;25352606
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;3;1;14774407900;25352606
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;4;1;14797260000;25352606
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;5;1;11800587800;25352606
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;6;1;11772713400;25352606
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;7;1;11736458100;25352606
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;8;1;12787440900;25352606
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;9;1;12296461100;25352606
+docentes_10000_desordenados.csv;original;Insertion Sort;10000;10;1;11503571300;25352606
+docentes_10000_desordenados.csv;original;HeapSort;10000;1;1;123510000;235311
+docentes_10000_desordenados.csv;original;HeapSort;10000;2;1;120623200;235311
+docentes_10000_desordenados.csv;original;HeapSort;10000;3;1;120872500;235311
+docentes_10000_desordenados.csv;original;HeapSort;10000;4;1;120679900;235311
+docentes_10000_desordenados.csv;original;HeapSort;10000;5;1;121386400;235311
+docentes_10000_desordenados.csv;original;HeapSort;10000;6;1;126574300;235311
+docentes_10000_desordenados.csv;original;HeapSort;10000;7;1;117209800;235311
+docentes_10000_desordenados.csv;original;HeapSort;10000;8;1;118297500;235311
+docentes_10000_desordenados.csv;original;HeapSort;10000;9;1;121893900;235311
+docentes_10000_desordenados.csv;original;HeapSort;10000;10;1;123175000;235311
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;1;1;5753000;9999
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;2;1;5227600;9999
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;3;1;5011800;9999
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;4;1;5194100;9999
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;5;1;5212600;9999
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;6;1;5763400;9999
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;7;1;5175200;9999
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;8;1;5012700;9999
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;9;1;5717900;9999
+docentes_10000_desordenados.csv;ordenado;Insertion Sort;10000;10;1;5173900;9999
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;1;1;143372300;244460
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;2;1;143085300;244460
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;3;1;143893400;244460
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;4;1;138050900;244460
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;5;1;153494200;244460
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;6;1;179436800;244460
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;7;1;182179000;244460
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;8;1;188142800;244460
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;9;1;163308200;244460
+docentes_10000_desordenados.csv;ordenado;HeapSort;10000;10;1;201931300;244460
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;1;1;23602070700;49995000
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;2;1;24232839900;49995000
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;3;1;22193771900;49995000
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;4;1;25190610000;49995000
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;5;1;22218873200;49995000
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;6;1;22671405200;49995000
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;7;1;30650791600;49995000
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;8;1;30735726200;49995000
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;9;1;22109952100;49995000
+docentes_10000_desordenados.csv;inverso;Insertion Sort;10000;10;1;23278982500;49995000
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;1;1;110334400;226682
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;2;1;112597000;226682
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;3;1;115046500;226682
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;4;1;110972300;226682
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;5;1;112394200;226682
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;6;1;113459300;226682
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;7;1;117245100;226682
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;8;1;113586500;226682
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;9;1;110383400;226682
+docentes_10000_desordenados.csv;inverso;HeapSort;10000;10;1;112508700;226682

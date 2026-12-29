@@ -1,0 +1,248 @@
+﻿Ensaio final de 28 de dezembro de 2026
+
+Ambiente
+Bases e login SQL temporários, criados com os scripts da entrega e carregados
+com os sete CSV. Servidor PHP local e runtime Java da entrega. As bases, o
+login e as palavras-passe geradas para o ensaio foram eliminados no fim.
+
+1. Percurso completo do portal, do posto e da exportação
+110 verificações, zero falhas. Cada linha indica a verificação e, quando
+existe, a resposta observada. Cobre os casos T26 a T29.
+
+PASS anónimo recusado docentes.php
+PASS anónimo recusado indicadores.php
+PASS anónimo recusado presencas.php
+PASS anónimo recusado aulas.php
+PASS anónimo recusado horarios.php
+PASS anónimo recusado atribuicoes.php
+PASS anónimo recusado turmas.php
+PASS anónimo recusado caixa_correio.php
+PASS anónimo recusado corrigir_presenca.php
+PASS anónimo recusado editar_aula.php
+PASS anónimo recusado enviar_ativacao.php
+PASS anónimo recusado catalogo.php?tipo=salas
+PASS admin senha curta
+PASS admin criado
+PASS 2.º admin recusado
+PASS login errado
+PASS login certo
+PASS portal tem 'Terminar sessão'
+PASS Java antes da ativação  -> AUTH A conta do docente ainda não foi ativada.
+PASS CSRF em falta
+PASS mensagem simulada
+PASS código só em hash
+PASS validade 30 min
+PASS senhas diferentes
+PASS senha 7 carateres
+PASS código inválido
+PASS ativação
+PASS reutilização recusada
+PASS ativação não dá acesso à gestão
+PASS Java após ativação
+PASS Java senha errada
+PASS ligação anterior invalidada
+PASS senha antiga válida até confirmar
+PASS após reposição só a nova
+PASS expirada recusada
+PASS inativar invalida ativação pendente
+PASS Java inativo
+PASS sem ativação para inativo  -> Docente inexistente ou inativo.
+PASS conflito docente  -> Conflito de docente com o horário H0001.
+PASS conflito turma  -> Seleciona uma sala existente.
+PASS código de sala em maiúsculas
+PASS conflito turma (outra sala)  -> Conflito de turma com o horário H0001.
+PASS conflito sala  -> Conflito de sala com o horário ZB.
+PASS consecutivo aceite (ou conflito real com outro)  -> Horário ZC criado.
+PASS editar horário com aulas recusado
+PASS dia fora do período  -> O período tem de incluir pelo menos uma ocorrência do dia escolhido.
+PASS horário de hoje criado  -> Horário HOJE criado.
+PASS aula criada PREVISTA  -> Aula criada no estado PREVISTA.
+PASS horário-data duplicado  -> Já existe uma aula deste horário nessa data.
+PASS dia errado  -> A data tem de corresponder ao dia da semana do horário.
+PASS reagendar com motivo em falta recusado  -> Indica um motivo entre 1 e 255 caracteres.
+PASS reagendar com motivo em branco recusado  -> Indica um motivo entre 1 e 255 caracteres.
+PASS reagendar com motivo 256 carateres recusado  -> Indica um motivo entre 1 e 255 caracteres.
+PASS reagendar futura  -> Data da aula atualizada.
+PASS motivo no histórico e escapado
+PASS histórico de reagendamento
+PASS lista elegível  -> AULA Aula[codigo=AH1, disciplina=PROG, turma=EI1A, sala=SX, data=2026-12-28, inicio=21:16, fim=23:58, presenca=null]
+PASS aula alheia recusada
+PASS fora da janela
+PASS 6 registos em simultâneo = 1 linha  -> REG Presença registada para AH1. / REG Presença existente: REGISTADA | 2026-12-28T21:08:35Z[Europe/Lisbon] / REG Presença existente: REGISTADA | 2026-12-28T21:08:35Z[Europe/Lisbon] / REG Presença existente: REGISTADA | 2026-12-28T21:08:35Z[Europe/Lisbon] / REG
+PASS repetir não altera  -> REG Presença existente: REGISTADA | 2026-12-28T21:08:35Z[Europe/Lisbon]
+PASS instante UTC  -> 2026-12-28 21:08:35
+PASS estado da aula mantém-se PREVISTA
+PASS portal mostra JAVA
+PASS filtro sem resultados
+PASS filtro de datas
+PASS anular sem motivo
+PASS ANULADA não recriada no posto  -> REG Presença existente: ANULADA | 2026-12-28T21:08:35Z[Europe/Lisbon]
+PASS histórico 2 linhas
+PASS reagendar com presença  -> A aula já tem uma presença associada.
+PASS REALIZADA antes do fim recusada  -> A aula só pode ser marcada como realizada depois da hora de fim.
+PASS Sem dados
+PASS 0/2
+PASS 50,00%  -> ('2', '1', '1', '50,00%')
+PASS origem ADMINISTRACAO e autor
+PASS cancelar sem motivo
+PASS cancelada fora do indicador e presença preservada
+PASS manual em cancelada
+PASS manual em aula futura  -> Só podes registar uma presença depois de a aula começar.
+PASS posto: cancelada e realizada recusadas
+PASS manual recusada: 2020  -> O instante declarado tem de estar entre 15 minutos antes do início e o fim da aula.
+PASS manual recusada: véspera  -> O instante declarado tem de estar entre 15 minutos antes do início e o fim da aula.
+PASS manual recusada: 16 min antes  -> O instante declarado tem de estar entre 15 minutos antes do início e o fim da aula.
+PASS manual recusada: hora de fim  -> O instante declarado tem de estar entre 15 minutos antes do início e o fim da aula.
+PASS manual aceite nos limites  -> Alteração registada no histórico.
+PASS 66,67%  -> ('3', '2', '1', '66,67%')
+PASS n.º de horários por atribuição  -> {('BD', 'EI2A'): 2, ('BD', 'EI2B'): 2, ('FSC', 'EI1A'): 2, ('FSC', 'EI1B'): 2, ('LTC', 'EI2A'): 2, ('LTC', 'EI2B'): 2, ('MAT', 'EI1A'): 2, ('MAT', 'EI1B'): 2, ('PROG', 'EI1A'): 5, ('PROG', 'EI1B'): 2, ('SO', 'EI2A'): 2, ('SO', 'EI2B'): 2}
+PASS atribuição sem horários mostra 0  -> Atribuição criada.
+PASS sem aviso com 0 horários
+PASS aviso com 1 horário  -> Horário ZH criado.
+PASS eliminar turma em uso  -> A turma tem atribuições associadas e não pode ser eliminada.
+PASS mudar ano com atribuições  -> O novo ano tem de coincidir com o ano das disciplinas já atribuídas.
+PASS XSS escapado e zeros preservados
+PASS email repetido  -> Este email já está associado a outro docente.
+PASS eliminar docente sem refs  -> Ficha de docente 000777 eliminada.
+PASS eliminar docente com refs  -> O docente tem atribuições, conta ou presenças associadas. Podes inativar a ficha.
+PASS export docentes/numero heap=insercao  -> Tipo: docentes | Algoritmo: Insertion Sort | Chave: numero | Linhas: 12
+PASS export docentes/nome heap=insercao  -> Tipo: docentes | Algoritmo: Insertion Sort | Chave: nome | Linhas: 12
+PASS export horarios/dia heap=insercao  -> Tipo: horarios | Algoritmo: Insertion Sort | Chave: dia | Linhas: 28
+PASS export aulas/data heap=insercao  -> Tipo: aulas | Algoritmo: Insertion Sort | Chave: data | Linhas: 390
+PASS export presencas/instante heap=insercao  -> Tipo: presencas | Algoritmo: Insertion Sort | Chave: instante | Linhas: 5
+PASS exportar não altera BD
+PASS permissões do login Java  -> 5
+PASS terminar sessão por GET recusado
+PASS terminar sessão sem CSRF recusado
+PASS terminar sessão
+PASS depois de sair, páginas recusadas
+PASS caixa simulada apagada com a sessão
+PASS novo login
+PASS anónimo em terminar_sessao
+
+2. Importação (T30 e repetição de T02)
+Pré-visualização de docentes_135_com_erros.csv: 100 candidatos, 20 inválidos,
+10 duplicados no ficheiro e 5 na base. Zero diferenças face às ocorrências do professor.
+Pré-visualização de horarios_6_com_erros.csv: 1 candidato, 3 inválidos,
+1 duplicado no ficheiro e 1 na base. Zero diferenças.
+Importar com um ficheiro de ocorrências existente: código de saída 1, 12 docentes
+antes e depois, ficheiro intacto.
+Importar sem --confirmar: código de saída 2, 12 docentes.
+Importar uma aula REALIZADA: INVALIDO, ESTADO_INVALIDO, zero inserções.
+
+3. Janela do posto e estruturas em memória
+PASS 09:44 recusa
+PASS 09:44:59 recusa
+PASS 09:45 aceita
+PASS 11:29:59 aceita
+PASS 11:30 recusa
+PASS hora de verao
+PASS seq vazio
+PASS bin vazio
+PASS bin um
+PASS bin extremos
+PASS 4 ordenacoes = referencia (400 vetores com repetidos)
+PASS lista vazia
+PASS lista cabeca/cauda
+PASS fila vazia
+PASS fila FIFO
+PASS fila reutilizada
+PASS TabelaDispersaoEncadeada colisao/remocao/repetida
+PASS TabelaDispersaoSondagemLinear colisao/remocao/repetida
+PASS dispersao aleatoria vs referencia (sondagem circular, cheia, eliminados)
+PASS arvore vazia
+PASS arvore em ordem
+PASS desfazer reaplica ordenacao
+falhas=0
+
+4. Reconstrução da distribuição (T31)
+gerar_distribuicao.ps1 -Offline numa cópia, em pasta com espaços no nome.
+Maven: BUILD SUCCESS. JAR reconstruído e JAR entregue: 595 ficheiros, zero diferenças
+de conteúdo. Arranque por iniciar.bat sem Java no PATH: pesquisa de 200077
+encontrou Olívia Silva numa comparação.
+
+5. Paginação do modo técnico (T32)
+Ensaio de 29 de dezembro de 2026, depois das secções anteriores, com o JAR
+que inclui a paginação. Numa consola, com páginas de 20 registos:
+0 docentes, 0 pausas. 20 docentes, 0 pausas. 21 docentes, 1 pausa.
+100 docentes, 4 pausas e 100 registos mostrados.
+Escrever sair na segunda pausa terminou a listagem com 40 registos mostrados.
+Nas 388 aulas, sair na primeira pausa mostrou 20 e o modo continuou ativo.
+Com a saída redirecionada, sete listagens ficaram iguais às do JAR anterior.
+Em relação a esse JAR mudaram três das 595 entradas: ModoAulas, ModoTecnico
+e ModoTecnico$Comando. As classes de algoritmos e de medição não mudaram.
+
+6. Repetição após a remoção de código repetido
+Ensaio de 29 de dezembro de 2026, em bases temporárias. A página turmas.php
+foi substituída por catalogo.php?tipo=turmas e as consultas de existência em
+PHP passaram para uma só função. Em Java saíram duas opções de pesquisa de
+aulas que repetiam o modo --aulas.
+Portal, posto e exportação: as 110 verificações do ensaio inicial passaram,
+com as turmas testadas no novo endereço. Passaram mais 16 verificações sobre
+o código alterado: criar, repetir, editar e eliminar fichas, atribuições e
+horários, e recusar a eliminação de registos em uso.
+Importação: 32 verificações sem falhas. Modo técnico: 12 comandos com saída
+igual à da versão anterior.
+
+7. Correções de erros e de ordenação por nome
+Ensaio de 29 de dezembro de 2026, em bases temporárias.
+Portal com a base inacessível ou a porta inválida: resposta 503 com Serviço
+indisponível, sem caminhos nem dados internos. O motivo fica no terminal.
+PHP: a ligação passou a indicar o ODBC Driver 18 (msodbcsql18.dll).
+criar_administrador.php: código de saída 1 nas quatro recusas testadas e 0
+quando cria a conta.
+Python com LTC_DB_PORT=abc: mensagem de configuração inválida e código 1.
+Modo técnico: --ordena, abc e 12345 são recusados com código 1.
+Ordenação por nome: num CSV com oito nomes, com acentos e minúsculas, Java
+e Python (inserção e HeapSort) devolveram a mesma ordem. A exportação dos 12
+docentes por nome ficou igual a export_docentes.csv.
+Repetições: portal, posto e exportação com 126 verificações, importação com
+32, 12 comandos do modo técnico iguais aos da versão anterior. Com 1000
+docentes, as comparações ficaram iguais às de medicoes_java.csv e
+medicoes_pesquisas_java.csv.
+No JAR mudaram ModoTecnico, OrdenacaoDocentes e OrdenacaoDocentes$Algoritmo.
+
+8. Correções no posto, na exportação e na ativação
+Ensaio de 29 de dezembro de 2026, em bases temporárias.
+Ordenação por nome com Insertion Sort e 10000 docentes: a chave de cada nome
+passou a ser calculada uma só vez. Em Python, a ordenação passou de 44,4 s
+para 6,1 s. Em Java, o comando completo passou de cerca de 12 s para 1,2 s.
+Com 100 e 1000 docentes, a ordem e as comparações em Java não mudaram. Oito
+exportações Python ficaram iguais às da versão anterior.
+Posto com um servidor que não responde: ao fim de 15,5 s mostra Não foi
+possível registar a presença. Antes mostrava, aos 30 s, o fim da sessão por
+inatividade. Sem resposta à confirmação, a sessão continua a terminar aos 30 s.
+Posto com a porta inválida: o motivo aparece no terminal.
+Pré-visualização guardada num ficheiro com o nome Łukasz: termina com código 0
+e grava as ocorrências. O caractere sem equivalente aparece como ? na saída.
+Portal na porta 8137: a ligação de ativação usa essa porta e a página abre.
+Repetições: portal, posto e exportação com 126 verificações e importação com
+32, sem falhas. O registo normal pela janela do posto também foi repetido.
+No JAR mudaram LigacaoSqlServer, OrdenacaoDocentes, PostoDocente e as suas
+duas classes internas de ligação à base, além do pom.xml incluído.
+
+9. Códigos em maiúsculas, motivo exportado e ficha do docente
+Ensaio de 29 de dezembro de 2026, em bases temporárias.
+Presença manual e cancelamento de aula com o código escrito em minúsculas: a
+presença, a exportação e o histórico ficam com o código em maiúsculas.
+Anular e repor uma presença: o motivo exportado passa a ser o da última
+alteração. O histórico conserva os três motivos do ensaio.
+Ficha do docente: o botão Enviar ativação aparece numa ficha ativa e não
+aparece numa ficha inativa. A ativação iniciada na ficha foi concluída.
+Falha SQL na ativação: a página mostra uma mensagem simples e a causa fica
+no terminal do servidor, sem palavras-passe nem códigos de ativação.
+Repetições: portal, posto e exportação com 126 verificações e importação com
+32, sem falhas. Mais 18 verificações sobre estas correções. O código Java e o
+JAR não mudaram.
+
+10. Quantidade de dados ao ordenar a seleção
+Ensaio de 29 de dezembro de 2026, com o JAR gerado de novo.
+O comando ordenar, em --selecao, passou a mostrar os docentes ordenados: 100
+com o ficheiro completo, 99 após remover 200077 e 100 depois de desfazer.
+As comparações são iguais às da versão anterior.
+
+11. Repetição depois de simplificar a entrega
+Ensaio de 29 de dezembro de 2026, em bases temporárias. O botão Enviar
+ativação passou a existir só na ficha do docente. Portal, posto e exportação:
+126 verificações. Correções anteriores: 18. Importação: 32. Tudo sem falhas.
+As classes do JAR não mudaram.
